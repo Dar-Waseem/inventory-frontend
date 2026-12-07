@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router";
 import { useCategories, useDeleteProduct, useProducts } from "../queries";
 import { money, number, isLow } from "../format";
 import Icon from "../components/Icon";
@@ -12,12 +12,21 @@ const LIMIT = 20;
 
 export default function Products() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [params] = useSearchParams();
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [categoryId, setCategoryId] = useState(params.get("category_id") ?? "");
   const [page, setPage] = useState(1);
-  const [modal, setModal] = useState(null); // { type: "create" | "edit" | "delete", product }
+  // The dashboard's "Add product" button arrives with state { addProduct: true }.
+  const [modal, setModal] = useState(() => (location.state?.addProduct ? { type: "create" } : null)); // { type: "create" | "edit" | "delete", product }
+
+  // Forget that request once the form is open, so refreshing the page doesn't open it again.
+  useEffect(() => {
+    if (location.state?.addProduct) {
+      navigate({ pathname: location.pathname, search: location.search }, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   // Wait until typing pauses for 300 ms before searching.
   useEffect(() => {

@@ -20,6 +20,8 @@ export const queryClient = new QueryClient({
 // together: ["products"] covers every product list and every product page.
 export const keys = {
   products: (params) => ["products", "list", params],
+  allProducts: ["products", "all"],
+  movementsSince: (from) => ["stock", "since", from],
   product: (id) => ["products", "detail", String(id)],
   history: (params) => ["stock", "history", params],
   lowStock: ["stock", "low"],
@@ -60,6 +62,33 @@ export function useLowStock() {
 
 export function useSummary() {
   return useQuery({ queryKey: keys.summary, queryFn: get("/inventory/summary") });
+}
+
+// The API pages its lists (at most 100 per page), but the dashboard needs whole
+// lists to add things up. Read page 1, then the remaining pages in parallel, up
+// to maxPages. `complete` is false when there were more rows than that.
+const PAGE_SIZE = 100;
+async function getAll(path, params, signal, maxPages) {
+  const page = (n) => api(`${path}${query({ ...params, limit: PAGE_SIZE, page: n })}`, { signal });
+  const first = await page(1);
+  const pages = Math.min(Math.ceil(first.total / PAGE_SIZE), maxPages);
+  const rest = await Promise.all(Array.from({ length: Math.max(0, pages - 1) }, (_, i) => page(i + 2)));
+  const data = [first, ...rest].flatMap((r) => r.data);
+  return { data, total: first.total, complete: data.length >= first.total };
+}
+
+// Every product (up to 1,000), for the dashboard's stock health and value by category.
+export function useAllProducts() {
+  return useQuery({ queryKey: keys.allProducts, queryFn: ({ signal }) => getAll("/products", {}, signal, 10) });
+}
+
+// Every stock movement since `from` (an ISO time; up to 2,000), for the dashboard chart.
+export function useMovementsSince(from) {
+  return useQuery({
+    queryKey: keys.movementsSince(from),
+    queryFn: ({ signal }) => getAll("/stock/history", { from }, signal, 20),
+    placeholderData: keepPreviousData, // keep the old chart on screen while another range loads
+  });
 }
 
 export function useCategories() {

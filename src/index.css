@@ -34,6 +34,14 @@
   --warning-soft: #fef3c7;
   --warning-text: #b45309; /* amber text is too faint on white, so text uses a darker shade */
   --backdrop: rgba(30, 58, 95, 0.45);
+  --navy-soft: #e3e9f1;
+  /* Dashboard chart: in vs out (checked for colour-blind separation and 3:1 on white). */
+  --chart-in: #2563eb;
+  --chart-in-soft: #dbeafe;
+  --chart-out: #ea580c;
+  --chart-out-soft: #ffedd5;
+  --chart-grid: #eef2f6;
+  --chart-axis: #cbd5e1;
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 20px 40px rgba(30, 58, 95, 0.22);
   --radius: 10px;
@@ -125,6 +133,11 @@ a:hover {
   outline-color: var(--header-text);
 }
 
+.sidebar-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .brand {
   display: flex;
   align-items: center;
@@ -132,6 +145,55 @@ a:hover {
   padding: 0 8px;
   font-size: 16px;
   font-weight: 700;
+}
+/* The logo in the sidebar is a link to the Dashboard. */
+a.brand {
+  min-width: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: inherit;
+}
+a.brand:hover {
+  background: var(--header-hover);
+  text-decoration: none;
+}
+
+/* Burger: hides / shows the sidebar. */
+.menu-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--header-muted);
+  cursor: pointer;
+}
+.menu-btn:hover {
+  background: var(--header-hover);
+  color: var(--header-text);
+}
+/* The burger on the page itself, shown while the sidebar is hidden. */
+.main-top {
+  margin: -8px 0 12px -8px;
+}
+.main-top .menu-btn {
+  color: var(--heading);
+}
+.main-top .menu-btn:hover {
+  background: var(--border);
+  color: var(--heading);
+}
+
+.app.sidebar-hidden {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* With the sidebar hidden, the page uses the full width of the window. */
+.app.sidebar-hidden .main {
+  max-width: none;
 }
 .brand-mark {
   display: grid;
@@ -764,6 +826,504 @@ select:focus-visible {
 }
 .login-card .alert {
   margin-bottom: 0;
+}
+
+/* ---------- Dashboard ---------- */
+
+.dash-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.dash-header h1 {
+  font-size: 26px;
+  letter-spacing: -0.01em;
+}
+.dash-header p.muted {
+  margin-top: 4px;
+}
+.dash-date {
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Segmented control: time range and chart / table switch. */
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.segmented button {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segmented button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--header);
+  color: var(--header-text);
+}
+.segmented-sm button {
+  padding: 3px 10px;
+  font-size: 12.5px;
+}
+
+/* KPI tiles */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  color: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.kpi:hover {
+  border-color: var(--chart-axis);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+  text-decoration: none;
+}
+.kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.kpi-label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.kpi-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.kpi-value {
+  color: var(--text);
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.kpi-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 19px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.tone-blue {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.tone-navy {
+  background: var(--navy-soft);
+  color: var(--header);
+}
+.tone-slate {
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.tone-good {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.tone-warning {
+  background: var(--warning-soft);
+  color: var(--warning-text);
+}
+
+/* Two columns: chart + activity | health, restocking, categories */
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+}
+.dash-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.dashboard .card-header {
+  padding: 18px 20px 12px;
+}
+.card-header-top {
+  align-items: flex-start;
+}
+.card-header-top p {
+  margin-top: 2px;
+}
+.card-body {
+  padding: 0 20px 20px;
+}
+.card-note {
+  padding: 0 20px 16px;
+}
+.card-note-inline {
+  margin-top: 14px;
+}
+
+/* Stock movement chart */
+.flow-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  padding: 0 20px 6px;
+}
+.flow-total {
+  display: flex;
+  flex-direction: column;
+}
+.flow-total strong {
+  font-size: 20px;
+  font-weight: 650;
+}
+.legend-key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.swatch-in {
+  background: var(--chart-in);
+}
+.swatch-out {
+  background: var(--chart-out);
+}
+.chart {
+  position: relative;
+  margin: 0 12px 12px 8px;
+  border-radius: 8px;
+  touch-action: pan-y;
+}
+.chart:focus-visible {
+  outline-offset: 0;
+}
+.chart svg {
+  display: block;
+}
+.chart-grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart-zero {
+  stroke: var(--chart-axis);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.chart-tick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.chart-label {
+  fill: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.chart-hover {
+  fill: var(--surface-2);
+}
+.bar-in {
+  fill: var(--chart-in);
+}
+.bar-out {
+  fill: var(--chart-out);
+}
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  min-width: 120px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  font-size: 12.5px;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tt-date {
+  margin-bottom: 4px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.tt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tt-row strong {
+  min-width: 28px;
+  font-variant-numeric: tabular-nums;
+}
+.tt-net {
+  margin-top: 2px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+.tt-key {
+  flex: none;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+}
+.key-in {
+  background: var(--chart-in);
+}
+.key-out {
+  background: var(--chart-out);
+}
+.chart-empty {
+  display: grid;
+  place-items: center;
+  min-height: 250px;
+  padding: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+.movement-table {
+  max-height: 260px;
+  margin: 0 20px 16px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* Recent activity */
+.activity {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 6px;
+}
+.activity li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  border-top: 1px solid var(--border);
+}
+.activity-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.type-in {
+  background: var(--chart-in-soft);
+  color: var(--chart-in);
+}
+.type-out {
+  background: var(--chart-out-soft);
+  color: var(--chart-out);
+}
+.type-initial {
+  background: var(--navy-soft);
+  color: var(--header);
+}
+.activity-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.activity-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.activity-qty {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stock health: thin segmented bar + one row per status */
+.segbar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin: 4px 0 16px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.seg {
+  min-width: 4px;
+}
+.seg-ok {
+  background: var(--success);
+}
+.seg-low {
+  background: var(--warning);
+}
+.seg-out {
+  background: var(--danger);
+}
+.health-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.health-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.health-list li > span:first-child {
+  display: grid;
+}
+.health-label {
+  flex: 1;
+}
+.health-share {
+  min-width: 36px;
+  text-align: right;
+}
+.status-ok {
+  color: var(--success);
+}
+.status-low {
+  color: var(--warning);
+}
+.status-out {
+  color: var(--danger);
+}
+
+/* Meter lists: restocking and value by category */
+.meter-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.meter-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.meter-row > :first-child {
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+}
+.meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+.meter-blue {
+  background: var(--primary-soft);
+}
+.meter-blue > span {
+  background: var(--primary);
+}
+.meter-low {
+  background: var(--warning-soft);
+}
+.meter-low > span {
+  background: var(--warning);
+}
+.meter-out {
+  background: var(--danger-soft);
+}
+.meter-out > span {
+  background: var(--danger);
+}
+.all-good {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--success-soft);
+  color: var(--success-text);
+  font-weight: 500;
+}
+
+@media (max-width: 1100px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dash-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dash-header h1 {
+    font-size: 22px;
+  }
 }
 
 /* ---------- Phones and small tablets ---------- */
