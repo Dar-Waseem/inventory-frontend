@@ -1,12 +1,21 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { useCategories, useCreateCategory } from "../queries";
+import { useCategories, useCreateCategory, useDeleteCategory } from "../queries";
+import ConfirmDelete from "../components/ConfirmDelete";
+import Modal from "../components/Modal";
 import { Loading, ErrorMessage, Empty } from "../components/States";
 
 export default function Categories() {
   const categories = useCategories();
   const create = useCreateCategory();
+  const remove = useDeleteCategory();
   const [name, setName] = useState("");
+  const [deleting, setDeleting] = useState(null); // the category being deleted
+
+  function askToDelete(category) {
+    remove.reset(); // forget the error from the last attempt
+    setDeleting(category);
+  }
 
   function add(e) {
     e.preventDefault();
@@ -58,6 +67,9 @@ export default function Categories() {
                         <Link to={`/products?category_id=${c.id}`} className="btn btn-ghost btn-sm">
                           View products
                         </Link>
+                        <button type="button" className="btn btn-ghost btn-sm text-danger" onClick={() => askToDelete(c)}>
+                          Delete
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -67,6 +79,21 @@ export default function Categories() {
           )}
         </div>
       )}
+
+      <Modal open={Boolean(deleting)} title="Delete category?" onClose={() => setDeleting(null)}>
+        {deleting && (
+          <ConfirmDelete
+            error={remove.error}
+            pending={remove.isPending}
+            onCancel={() => setDeleting(null)}
+            onConfirm={() => remove.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}
+            label="Delete category"
+          >
+            <strong>{deleting.name}</strong> will be removed. If products are still in this category, move them to
+            another category first.
+          </ConfirmDelete>
+        )}
+      </Modal>
     </>
   );
 }

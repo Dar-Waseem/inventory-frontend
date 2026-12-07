@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { useCreateSupplier, useSuppliers } from "../queries";
+import { useCreateSupplier, useDeleteSupplier, useSuppliers } from "../queries";
+import ConfirmDelete from "../components/ConfirmDelete";
+import Modal from "../components/Modal";
 import { Loading, ErrorMessage, Empty } from "../components/States";
 
 const EMPTY_FORM = { name: "", email: "" };
@@ -7,7 +9,14 @@ const EMPTY_FORM = { name: "", email: "" };
 export default function Suppliers() {
   const suppliers = useSuppliers();
   const create = useCreateSupplier();
+  const remove = useDeleteSupplier();
   const [form, setForm] = useState(EMPTY_FORM);
+  const [deleting, setDeleting] = useState(null); // the supplier being deleted
+
+  function askToDelete(supplier) {
+    remove.reset(); // forget the error from the last attempt
+    setDeleting(supplier);
+  }
 
   function add(e) {
     e.preventDefault();
@@ -62,6 +71,7 @@ export default function Suppliers() {
                   <tr>
                     <th>Name</th>
                     <th>Email</th>
+                    <th className="actions-col" aria-label="Actions" />
                   </tr>
                 </thead>
                 <tbody>
@@ -71,6 +81,11 @@ export default function Suppliers() {
                         <strong>{s.name}</strong>
                       </td>
                       <td>{s.email ? <a href={`mailto:${s.email}`}>{s.email}</a> : <span className="muted">–</span>}</td>
+                      <td className="actions-col">
+                        <button type="button" className="btn btn-ghost btn-sm text-danger" onClick={() => askToDelete(s)}>
+                          Delete
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -79,6 +94,21 @@ export default function Suppliers() {
           )}
         </div>
       )}
+
+      <Modal open={Boolean(deleting)} title="Delete supplier?" onClose={() => setDeleting(null)}>
+        {deleting && (
+          <ConfirmDelete
+            error={remove.error}
+            pending={remove.isPending}
+            onCancel={() => setDeleting(null)}
+            onConfirm={() => remove.mutate(deleting.id, { onSuccess: () => setDeleting(null) })}
+            label="Delete supplier"
+          >
+            <strong>{deleting.name}</strong> will be removed. If products still have this supplier, change their
+            supplier first.
+          </ConfirmDelete>
+        )}
+      </Modal>
     </>
   );
 }

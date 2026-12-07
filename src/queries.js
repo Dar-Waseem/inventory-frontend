@@ -119,10 +119,28 @@ export function useCreateCategory() {
   });
 }
 
+// The API refuses (409) while a product still uses the category or supplier,
+// so deleting one never changes a product.
+export function useDeleteCategory() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id) => api(`/categories/${id}`, { method: "DELETE" }),
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.categories }),
+  });
+}
+
 export function useCreateSupplier() {
   const client = useQueryClient();
   return useMutation({
     mutationFn: (supplier) => api("/suppliers", { method: "POST", body: supplier }),
+    onSuccess: () => client.invalidateQueries({ queryKey: keys.suppliers }),
+  });
+}
+
+export function useDeleteSupplier() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id) => api(`/suppliers/${id}`, { method: "DELETE" }),
     onSuccess: () => client.invalidateQueries({ queryKey: keys.suppliers }),
   });
 }
