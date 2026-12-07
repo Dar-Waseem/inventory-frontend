@@ -37,37 +37,8 @@
   --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
   --shadow-lg: 0 20px 40px rgba(30, 58, 95, 0.22);
   --radius: 10px;
+  /* Always light, so the palette looks the same whatever the OS theme is. */
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #273449;
-    --modal-bg: #1e293b;
-    --border: #334155;
-    --text: #e2e8f0;
-    --heading: #f1f5f9;
-    --muted: #94a3b8;
-    --primary: #3b82f6;
-    --primary-hover: #60a5fa;
-    --primary-soft: rgba(37, 99, 235, 0.2);
-    --success: #16a34a;
-    --success-hover: #22c55e;
-    --success-soft: rgba(22, 163, 74, 0.18);
-    --success-text: #4ade80;
-    --danger: #ef4444;
-    --danger-hover: #f87171;
-    --danger-soft: rgba(220, 38, 38, 0.18);
-    --warning: #f59e0b;
-    --warning-soft: rgba(245, 158, 11, 0.16);
-    --warning-text: #fbbf24;
-    --backdrop: rgba(2, 6, 23, 0.65);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
-    color-scheme: dark;
-  }
 }
 
 * {
@@ -290,9 +261,10 @@ a:hover {
   padding: 16px 18px 10px;
 }
 
+/* 3 × 2 on desktop: six cards in one row are too narrow for values like ₹1,77,211.00. */
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
@@ -309,9 +281,11 @@ a:hover {
   font-weight: 500;
 }
 .stat-value {
+  max-width: 100%;
   font-size: 24px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 .stat-text {
   font-size: 17px;
@@ -326,6 +300,7 @@ a:hover {
 .grid-2 {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  align-items: start; /* each card keeps its own height instead of matching the taller one */
   gap: 14px;
 }
 
@@ -826,6 +801,12 @@ select:focus-visible {
   .page-header {
     flex-direction: column;
   }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .stat-value {
+    font-size: 20px;
+  }
   .form-grid {
     grid-template-columns: 1fr;
   }
@@ -837,5 +818,11 @@ select:focus-visible {
   }
   .toolbar select {
     flex: 1 1 160px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
