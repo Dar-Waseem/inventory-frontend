@@ -1,49 +1,50 @@
-/* Palette
-   #1E3A5F  primary / header (sidebar, headings)
-   #2563EB  buttons / actions
-   #F8FAFC  modal background
-   #E2E8F0  borders / dividers
-   #16A34A  in stock
-   #F59E0B  low stock */
+/* Palette: "Pine & Copper" — deep pine, burnished copper, warm ivory.
+   #14302E  pine: sidebar, headings
+   #B4532A  copper: buttons, links, focus
+   #F6F3EE  ivory: page background
+   #E6DFD3  sand: borders / dividers
+   #2E7D4F  in stock
+   #D08A1E  low stock
+   Every text/background pair meets WCAG AA (4.5:1). */
 :root {
-  --bg: #f1f5f9;
+  --bg: #f6f3ee;
   --surface: #ffffff;
-  --surface-2: #f1f5f9;
-  --modal-bg: #f8fafc;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --heading: #1e3a5f;
-  --muted: #64748b;
-  --header: #1e3a5f;
-  --header-text: #ffffff;
-  --header-muted: rgba(255, 255, 255, 0.68);
-  --header-hover: rgba(255, 255, 255, 0.08);
-  --header-active: rgba(255, 255, 255, 0.15);
-  --header-border: rgba(255, 255, 255, 0.12);
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #dbeafe;
-  --success: #16a34a;
-  --success-hover: #15803d;
-  --success-soft: #dcfce7;
-  --success-text: #15803d; /* darker green so badge text stays readable on its tint */
-  --danger: #dc2626;
-  --danger-hover: #b91c1c;
-  --danger-soft: #fee2e2;
-  --warning: #f59e0b;
-  --warning-soft: #fef3c7;
-  --warning-text: #b45309; /* amber text is too faint on white, so text uses a darker shade */
-  --backdrop: rgba(30, 58, 95, 0.45);
-  --navy-soft: #e3e9f1;
-  /* Dashboard chart: in vs out (checked for colour-blind separation and 3:1 on white). */
-  --chart-in: #2563eb;
-  --chart-in-soft: #dbeafe;
-  --chart-out: #ea580c;
-  --chart-out-soft: #ffedd5;
-  --chart-grid: #eef2f6;
-  --chart-axis: #cbd5e1;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-lg: 0 20px 40px rgba(30, 58, 95, 0.22);
+  --surface-2: #f1ece4;
+  --modal-bg: #fbf9f5;
+  --border: #e6dfd3;
+  --text: #1c1917;
+  --heading: #14302e;
+  --muted: #6b645a;
+  --header: #14302e;
+  --header-text: #f6f3ee;
+  --header-muted: rgba(246, 243, 238, 0.66);
+  --header-hover: rgba(246, 243, 238, 0.07);
+  --header-active: rgba(212, 132, 90, 0.22); /* copper glow on the current page */
+  --header-border: rgba(246, 243, 238, 0.1);
+  --primary: #b4532a;
+  --primary-hover: #96421f;
+  --primary-soft: #f5e1d5;
+  --success: #2e7d4f;
+  --success-hover: #246640;
+  --success-soft: #dcefe2;
+  --success-text: #23603d;
+  --danger: #b42318;
+  --danger-hover: #912018;
+  --danger-soft: #fbe4e1;
+  --warning: #d08a1e;
+  --warning-soft: #fbefd5;
+  --warning-text: #8a5a0b;
+  --backdrop: rgba(20, 48, 46, 0.5);
+  --navy-soft: #e2eae8;
+  /* Dashboard chart: in (pine teal) vs out (copper), 3:1+ on white and colour-blind safe. */
+  --chart-in: #1f6f6b;
+  --chart-in-soft: #d7eae8;
+  --chart-out: #b4532a;
+  --chart-out-soft: #f5e1d5;
+  --chart-grid: #efeae2;
+  --chart-axis: #d6cec1;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 1px 3px rgba(28, 25, 23, 0.06);
+  --shadow-lg: 0 20px 40px rgba(20, 48, 46, 0.24);
   --radius: 10px;
   /* Always light, so the palette looks the same whatever the OS theme is. */
   color-scheme: light;
