@@ -1,46 +1,69 @@
+/* Palette
+   #1E3A5F  primary / header (sidebar, headings)
+   #2563EB  buttons / actions
+   #F8FAFC  modal background
+   #E2E8F0  borders / dividers
+   #16A34A  in stock
+   #F59E0B  low stock */
 :root {
-  --bg: #f5f6f8;
+  --bg: #f1f5f9;
   --surface: #ffffff;
-  --surface-2: #f0f2f5;
-  --border: #e2e5ea;
-  --text: #1a1d21;
-  --muted: #667085;
-  --primary: #2f6fed;
-  --primary-hover: #2459cc;
-  --primary-soft: #e8effd;
-  --success: #138a52;
-  --success-hover: #0f7344;
-  --success-soft: #e3f5ec;
-  --danger: #d03a3a;
-  --danger-hover: #b32f2f;
-  --danger-soft: #fdeaea;
-  --warning: #a8620a;
-  --warning-soft: #fdf1df;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
-  --shadow-lg: 0 20px 40px rgba(16, 24, 40, 0.18);
+  --surface-2: #f1f5f9;
+  --modal-bg: #f8fafc;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --heading: #1e3a5f;
+  --muted: #64748b;
+  --header: #1e3a5f;
+  --header-text: #ffffff;
+  --header-muted: rgba(255, 255, 255, 0.68);
+  --header-hover: rgba(255, 255, 255, 0.08);
+  --header-active: rgba(255, 255, 255, 0.15);
+  --header-border: rgba(255, 255, 255, 0.12);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-soft: #dbeafe;
+  --success: #16a34a;
+  --success-hover: #15803d;
+  --success-soft: #dcfce7;
+  --success-text: #15803d; /* darker green so badge text stays readable on its tint */
+  --danger: #dc2626;
+  --danger-hover: #b91c1c;
+  --danger-soft: #fee2e2;
+  --warning: #f59e0b;
+  --warning-soft: #fef3c7;
+  --warning-text: #b45309; /* amber text is too faint on white, so text uses a darker shade */
+  --backdrop: rgba(30, 58, 95, 0.45);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.06);
+  --shadow-lg: 0 20px 40px rgba(30, 58, 95, 0.22);
   --radius: 10px;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1115;
-    --surface: #171a20;
-    --surface-2: #1f232b;
-    --border: #2a2f38;
-    --text: #e8eaed;
-    --muted: #9aa3b2;
-    --primary: #5b8ef5;
-    --primary-hover: #7aa3f7;
-    --primary-soft: #1c2740;
-    --success: #3cbf7f;
-    --success-hover: #5ccf95;
-    --success-soft: #15291f;
-    --danger: #f06565;
-    --danger-hover: #f48484;
-    --danger-soft: #331a1c;
-    --warning: #e6a23c;
-    --warning-soft: #33270f;
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #273449;
+    --modal-bg: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --heading: #f1f5f9;
+    --muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #60a5fa;
+    --primary-soft: rgba(37, 99, 235, 0.2);
+    --success: #16a34a;
+    --success-hover: #22c55e;
+    --success-soft: rgba(22, 163, 74, 0.18);
+    --success-text: #4ade80;
+    --danger: #ef4444;
+    --danger-hover: #f87171;
+    --danger-soft: rgba(220, 38, 38, 0.18);
+    --warning: #f59e0b;
+    --warning-soft: rgba(245, 158, 11, 0.16);
+    --warning-text: #fbbf24;
+    --backdrop: rgba(2, 6, 23, 0.65);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
     --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.5);
     color-scheme: dark;
@@ -65,6 +88,7 @@ h1,
 h2 {
   margin: 0;
   line-height: 1.25;
+  color: var(--heading);
 }
 h1 {
   font-size: 22px;
@@ -120,8 +144,14 @@ a:hover {
   flex-direction: column;
   gap: 20px;
   padding: 20px 14px;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  background: var(--header);
+  color: var(--header-text);
+}
+.sidebar .muted {
+  color: var(--header-muted);
+}
+.sidebar :focus-visible {
+  outline-color: var(--header-text);
 }
 
 .brand {
@@ -138,8 +168,11 @@ a:hover {
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--header);
+  color: var(--header-text);
+}
+.sidebar .brand-mark {
+  background: var(--header-active);
 }
 
 .nav {
@@ -153,17 +186,17 @@ a:hover {
   gap: 10px;
   padding: 8px 10px;
   border-radius: 8px;
-  color: var(--muted);
+  color: var(--header-muted);
   font-weight: 500;
 }
 .nav a:hover {
-  background: var(--surface-2);
-  color: var(--text);
+  background: var(--header-hover);
+  color: var(--header-text);
   text-decoration: none;
 }
 .nav a.active {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: var(--header-active);
+  color: var(--header-text);
 }
 
 .sidebar-footer {
@@ -172,7 +205,14 @@ a:hover {
   flex-direction: column;
   gap: 10px;
   padding-top: 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--header-border);
+}
+.sidebar .btn-ghost {
+  color: var(--header-muted);
+}
+.sidebar .btn-ghost:hover:not(:disabled) {
+  background: var(--header-hover);
+  color: var(--header-text);
 }
 .user {
   display: flex;
@@ -276,8 +316,11 @@ a:hover {
 .stat-text {
   font-size: 17px;
 }
+.stat.warning {
+  box-shadow: inset 3px 0 0 var(--warning), var(--shadow);
+}
 .stat.warning .stat-value {
-  color: var(--warning);
+  color: var(--warning-text);
 }
 
 .grid-2 {
@@ -381,7 +424,24 @@ tr.clickable {
   text-decoration: none;
 }
 .stock-ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--success);
   font-weight: 600;
+}
+/* Status dot in the exact palette color, next to In stock and Low stock values. */
+.stock-ok::before,
+.badge-low::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.badge-low::before {
+  background: var(--warning);
 }
 
 /* ---------- Badges ---------- */
@@ -389,6 +449,7 @@ tr.clickable {
 .badge {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
   padding: 2px 9px;
   border-radius: 999px;
   font-size: 12px;
@@ -397,7 +458,7 @@ tr.clickable {
 }
 .badge-in {
   background: var(--success-soft);
-  color: var(--success);
+  color: var(--success-text);
 }
 .badge-out {
   background: var(--danger-soft);
@@ -409,7 +470,7 @@ tr.clickable {
 }
 .badge-low {
   background: var(--warning-soft);
-  color: var(--warning);
+  color: var(--warning-text);
 }
 
 /* ---------- Buttons ---------- */
@@ -598,6 +659,7 @@ select:focus-visible {
   justify-content: center;
   gap: 24px;
   padding: 14px;
+  border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface-2);
 }
@@ -684,12 +746,12 @@ select:focus-visible {
   padding: 0;
   border: none;
   border-radius: 14px;
-  background: var(--surface);
+  background: var(--modal-bg);
   color: var(--text);
   box-shadow: var(--shadow-lg);
 }
 .modal::backdrop {
-  background: rgba(15, 18, 25, 0.5);
+  background: var(--backdrop);
 }
 .modal-header {
   display: flex;
@@ -723,6 +785,7 @@ select:focus-visible {
 .login-brand {
   padding: 0;
   margin-bottom: 4px;
+  color: var(--heading);
 }
 .login-card .alert {
   margin-bottom: 0;
@@ -741,8 +804,6 @@ select:focus-visible {
     height: auto;
     gap: 10px;
     padding: 12px 16px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
   }
   .nav {
     flex-direction: row;
