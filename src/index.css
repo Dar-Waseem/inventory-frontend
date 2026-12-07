@@ -1,50 +1,53 @@
-/* Palette: "Pine & Copper" — deep pine, burnished copper, warm ivory.
-   #14302E  pine: sidebar, headings
-   #B4532A  copper: buttons, links, focus
-   #F6F3EE  ivory: page background
-   #E6DFD3  sand: borders / dividers
-   #2E7D4F  in stock
-   #D08A1E  low stock
+/* Palette: "Kashmir Twilight" — no plain white or black anywhere.
+   Sidebar: a dusk gradient, midnight violet → plum → wine.
+   Actions: a berry → saffron gradient (white text 5:1+).
+   Page: lavender blush with a soft aurora glow; cards are pearl-pink.
+   Text is deep aubergine instead of black.
    Every text/background pair meets WCAG AA (4.5:1). */
 :root {
-  --bg: #f6f3ee;
-  --surface: #ffffff;
-  --surface-2: #f1ece4;
-  --modal-bg: #fbf9f5;
-  --border: #e6dfd3;
-  --text: #1c1917;
-  --heading: #14302e;
-  --muted: #6b645a;
-  --header: #14302e;
-  --header-text: #f6f3ee;
-  --header-muted: rgba(246, 243, 238, 0.66);
-  --header-hover: rgba(246, 243, 238, 0.07);
-  --header-active: rgba(212, 132, 90, 0.22); /* copper glow on the current page */
-  --header-border: rgba(246, 243, 238, 0.1);
-  --primary: #b4532a;
-  --primary-hover: #96421f;
-  --primary-soft: #f5e1d5;
-  --success: #2e7d4f;
-  --success-hover: #246640;
-  --success-soft: #dcefe2;
-  --success-text: #23603d;
+  --bg: #f3eaf4;
+  --bg-glow: radial-gradient(1200px 600px at 100% -10%, rgba(194, 65, 12, 0.1), transparent 60%),
+    radial-gradient(900px 500px at 0% 110%, rgba(91, 42, 134, 0.12), transparent 60%);
+  --surface: #fcf6fb;
+  --surface-2: #f3e6f1;
+  --modal-bg: #fbf3f9;
+  --border: #e7d3e4;
+  --text: #2b1838;
+  --heading: #3b0f4a;
+  --muted: #6e5874;
+  --header: #3b0f4a;
+  --header-gradient: linear-gradient(180deg, #2e0b45 0%, #4a1259 55%, #7a1f5c 100%);
+  --header-text: #fbeff8;
+  --header-muted: rgba(251, 239, 248, 0.7);
+  --header-hover: rgba(251, 239, 248, 0.08);
+  --header-active: rgba(244, 162, 97, 0.24); /* saffron glow on the current page */
+  --header-border: rgba(251, 239, 248, 0.12);
+  --primary: #a3245e;
+  --primary-hover: #861c4c;
+  --primary-soft: #f6dce8;
+  --primary-gradient: linear-gradient(135deg, #a3245e 0%, #c2410c 100%);
+  --primary-gradient-hover: linear-gradient(135deg, #861c4c 0%, #a3360a 100%);
+  --success: #1f7a5a;
+  --success-hover: #17634a;
+  --success-soft: #d9f0e6;
+  --success-text: #17634a;
   --danger: #b42318;
   --danger-hover: #912018;
   --danger-soft: #fbe4e1;
-  --warning: #d08a1e;
-  --warning-soft: #fbefd5;
-  --warning-text: #8a5a0b;
-  --backdrop: rgba(20, 48, 46, 0.5);
-  --navy-soft: #e2eae8;
-  /* Dashboard chart: in (pine teal) vs out (copper), 3:1+ on white and colour-blind safe. */
-  --chart-in: #1f6f6b;
-  --chart-in-soft: #d7eae8;
-  --chart-out: #b4532a;
-  --chart-out-soft: #f5e1d5;
-  --chart-grid: #efeae2;
-  --chart-axis: #d6cec1;
-  --shadow: 0 1px 2px rgba(28, 25, 23, 0.05), 0 1px 3px rgba(28, 25, 23, 0.06);
-  --shadow-lg: 0 20px 40px rgba(20, 48, 46, 0.24);
+  --warning: #c27a0e;
+  --warning-soft: #fbebcb;
+  --warning-text: #7f4f08;
+  --backdrop: rgba(46, 11, 69, 0.55);
+  --navy-soft: #ecdff0;
+  /* Dashboard chart: in (violet) vs out (saffron), colour-blind safe. */
+  --chart-in: #5b2a86;
+  --chart-in-soft: #e7ddf3;
+  --chart-out: #c2410c;
+  --chart-out-soft: #fbe2d3;
+  --chart-grid: #f0e3ee;
+  --chart-axis: #dcc6d8;
+  --shadow: 0 1px 2px rgba(59, 15, 74, 0.06), 0 2px 6px rgba(59, 15, 74, 0.06);
+  --shadow-lg: 0 24px 48px rgba(59, 15, 74, 0.28);
   --radius: 10px;
   /* Always light, so the palette looks the same whatever the OS theme is. */
   color-scheme: light;
@@ -56,7 +59,8 @@
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--bg-glow), var(--bg);
+  background-attachment: fixed;
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
@@ -124,7 +128,7 @@ a:hover {
   flex-direction: column;
   gap: 20px;
   padding: 20px 14px;
-  background: var(--header);
+  background: var(--header-gradient);
   color: var(--header-text);
 }
 .sidebar .muted {
@@ -545,12 +549,13 @@ tr.clickable {
   width: 100%;
 }
 .btn-primary {
-  background: var(--primary);
-  border-color: var(--primary);
+  background: var(--primary-gradient);
+  border-color: transparent;
   color: #fff;
+  box-shadow: 0 4px 14px rgba(163, 36, 94, 0.28);
 }
 .btn-primary:hover:not(:disabled) {
-  background: var(--primary-hover);
+  background: var(--primary-gradient-hover);
 }
 .btn-success {
   background: var(--success);
