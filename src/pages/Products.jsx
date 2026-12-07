@@ -28,12 +28,12 @@ export default function Products() {
     }
   }, [location, navigate]);
 
-  // Wait until typing pauses for 300 ms before searching.
+  // Wait until typing pauses for 500 ms before searching.
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search.trim());
       setPage(1);
-    }, 300);
+    }, 500);
     return () => clearTimeout(timer);
   }, [search]);
 
