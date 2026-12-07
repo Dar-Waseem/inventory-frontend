@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-export default function Modal({ title, open, onClose, children }) {
+export default function Modal({ title, open, onClose, wide = false, children }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -11,7 +11,7 @@ export default function Modal({ title, open, onClose, children }) {
   return (
     <dialog
       ref={ref}
-      className="modal"
+      className={wide ? "modal modal-wide" : "modal"}
       onCancel={(e) => {
         e.preventDefault();
         onClose();

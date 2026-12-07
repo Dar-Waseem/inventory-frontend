@@ -20,7 +20,9 @@ export function onUnauthorized(handler) {
 
 // signal lets TanStack Query cancel a request whose answer is no longer needed.
 export async function api(path, { method = "GET", body, signal, skipAuthRedirect = false } = {}) {
-  const headers = { "Content-Type": "application/json" };
+  // A FormData body (a file upload) sets its own multipart Content-Type.
+  const isForm = body instanceof FormData;
+  const headers = isForm ? {} : { "Content-Type": "application/json" };
   const token = localStorage.getItem("token");
   if (token) headers.Authorization = `Bearer ${token}`;
 
@@ -29,7 +31,7 @@ export async function api(path, { method = "GET", body, signal, skipAuthRedirect
     res = await fetch(API_URL + path, {
       method,
       headers,
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined || isForm ? body : JSON.stringify(body),
       signal,
     });
   } catch (err) {

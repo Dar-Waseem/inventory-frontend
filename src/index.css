@@ -787,6 +787,9 @@ select:focus-visible {
   color: var(--text);
   box-shadow: var(--shadow-lg);
 }
+.modal-wide {
+  width: min(960px, calc(100vw - 32px));
+}
 .modal::backdrop {
   background: var(--backdrop);
 }
@@ -802,6 +805,44 @@ select:focus-visible {
 }
 .modal-body {
   padding: 20px;
+}
+
+/* ---------- Bill import ---------- */
+
+.bill-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  border: 2px dashed var(--border);
+  border-radius: 12px;
+  text-align: center;
+  cursor: pointer;
+}
+.bill-drop:hover,
+.bill-drop:focus-within {
+  border-color: var(--primary);
+}
+.bill-drop input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.bill-table td {
+  vertical-align: top;
+}
+.bill-table input,
+.bill-table select {
+  min-width: 80px;
+  padding: 6px 8px;
+}
+.bill-table .bill-name {
+  min-width: 180px;
+}
+.bill-table tr.skipped td {
+  opacity: 0.45;
 }
 
 /* ---------- Login ---------- */

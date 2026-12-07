@@ -173,3 +173,24 @@ export function useDeleteSupplier() {
     onSuccess: () => client.invalidateQueries({ queryKey: keys.suppliers }),
   });
 }
+
+// Reads a bill (image or PDF) on the server. Saves nothing: returns the
+// items found so the user can check them first.
+export function useScanBill() {
+  return useMutation({
+    mutationFn: (file) => {
+      const form = new FormData();
+      form.append("file", file);
+      return api("/bills/scan", { method: "POST", body: form });
+    },
+  });
+}
+
+// Saves the reviewed bill: restocks existing products, creates new ones.
+export function useImportBill() {
+  const refresh = useRefreshInventory();
+  return useMutation({
+    mutationFn: (body) => api("/bills/import", { method: "POST", body }),
+    onSuccess: refresh,
+  });
+}

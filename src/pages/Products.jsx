@@ -6,6 +6,7 @@ import Icon from "../components/Icon";
 import Modal from "../components/Modal";
 import Pagination from "../components/Pagination";
 import ProductForm from "../components/ProductForm";
+import BillImport from "../components/BillImport";
 import { Loading, ErrorMessage, Empty } from "../components/States";
 
 const LIMIT = 20;
@@ -19,7 +20,7 @@ export default function Products() {
   const [categoryId, setCategoryId] = useState(params.get("category_id") ?? "");
   const [page, setPage] = useState(1);
   // The dashboard's "Add product" button arrives with state { addProduct: true }.
-  const [modal, setModal] = useState(() => (location.state?.addProduct ? { type: "create" } : null)); // { type: "create" | "edit" | "delete", product }
+  const [modal, setModal] = useState(() => (location.state?.addProduct ? { type: "create" } : null)); // { type: "create" | "edit" | "delete" | "bill", product }
 
   // Forget that request once the form is open, so refreshing the page doesn't open it again.
   useEffect(() => {
@@ -47,10 +48,16 @@ export default function Products() {
           <h1>Products</h1>
           <p className="muted">{products.data ? `${number(products.data.total)} products` : " "}</p>
         </div>
-        <button type="button" className="btn btn-primary" onClick={() => setModal({ type: "create" })}>
-          <Icon name="plus" size={16} />
-          Add product
-        </button>
+        <div className="toolbar" style={{ marginBottom: 0 }}>
+          <button type="button" className="btn" onClick={() => setModal({ type: "bill" })}>
+            <Icon name="upload" size={16} />
+            Import bill
+          </button>
+          <button type="button" className="btn btn-primary" onClick={() => setModal({ type: "create" })}>
+            <Icon name="plus" size={16} />
+            Add product
+          </button>
+        </div>
       </div>
 
       <div className="toolbar">
@@ -151,6 +158,10 @@ export default function Products() {
           onCancel={() => setModal(null)}
           onSaved={() => setModal(null)}
         />
+      </Modal>
+
+      <Modal wide open={modal?.type === "bill"} title="Import from bill" onClose={() => setModal(null)}>
+        {modal?.type === "bill" && <BillImport onDone={() => setModal(null)} onCancel={() => setModal(null)} />}
       </Modal>
 
       <Modal open={modal?.type === "delete"} title="Delete product?" onClose={() => setModal(null)}>

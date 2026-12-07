@@ -83,6 +83,7 @@ const paths = {
   ),
   arrowDown: <path d="M12 5v14M5 12l7 7 7-7" />,
   arrowUp: <path d="M12 19V5M5 12l7-7 7 7" />,
+  upload: <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" />,
   back: <path d="M19 12H5M12 19l-7-7 7-7" />,
 };
 
