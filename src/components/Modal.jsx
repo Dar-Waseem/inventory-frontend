@@ -1,8 +1,4 @@
 import { useEffect, useRef } from "react";
-
-// A popup window built on the browser's <dialog> element, which handles
-// focus and the Escape key for us. Its content is only rendered while open,
-// so forms start fresh every time.
 export default function Modal({ title, open, onClose, children }) {
   const ref = useRef(null);
 
